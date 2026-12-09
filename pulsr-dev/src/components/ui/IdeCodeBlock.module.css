@@ -1,0 +1,94 @@
+.shell {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.compact .editor :global(pre) {
+  font-size: 12px !important;
+}
+
+.titleBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, #2d2d2d 0%, #252526 100%);
+  border-bottom: 1px solid #1e1e1e;
+  font-size: 12px;
+}
+
+.traffic {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  opacity: 0.85;
+}
+
+.dot[data-color='red'] {
+  background: #ff5f57;
+}
+.dot[data-color='yellow'] {
+  background: #febc2e;
+}
+.dot[data-color='green'] {
+  background: #28c840;
+}
+
+.fileName {
+  flex: 1;
+  color: #cccccc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.langBadge {
+  color: #858585;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.copyBtn {
+  border: 1px solid #3c3c3c;
+  background: #2d2d2d;
+  color: #cccccc;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.copyBtn:hover {
+  background: #3c3c3c;
+}
+
+.copyBtn.copied {
+  border-color: var(--status-success, #22c55e);
+  color: var(--status-success, #22c55e);
+}
+
+.editor {
+  background: #1e1e1e;
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.editor :global(pre) {
+  margin: 0 !important;
+  overflow-x: auto;
+}

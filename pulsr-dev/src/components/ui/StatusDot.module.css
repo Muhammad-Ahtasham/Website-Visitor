@@ -1,0 +1,18 @@
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.success { background: var(--status-success); }
+.warning { background: var(--status-warning); }
+.danger  { background: var(--status-danger); }
+.info    { background: var(--status-info); }
+.neutral { background: var(--text-tertiary); }
+.accent  { background: var(--accent-primary); }

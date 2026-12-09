@@ -1,0 +1,49 @@
+.container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 12px 16px;
+  min-width: 280px;
+  max-width: 380px;
+  pointer-events: all;
+  animation: slideInRight 0.25s ease-out;
+  position: relative;
+  overflow: hidden;
+  border-left-width: 3px;
+}
+
+.success { border-left-color: var(--status-success); }
+.warning { border-left-color: var(--status-warning); }
+.danger  { border-left-color: var(--status-danger); }
+.info    { border-left-color: var(--status-info); }
+
+.message {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  animation: progressBar var(--duration, 4s) linear forwards;
+}
+
+.success .progress { background: var(--status-success); }
+.warning .progress { background: var(--status-warning); }
+.danger  .progress { background: var(--status-danger); }
+.info    .progress { background: var(--status-info); }
