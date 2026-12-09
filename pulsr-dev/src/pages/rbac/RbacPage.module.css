@@ -1,0 +1,281 @@
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+  align-items: flex-end;
+}
+
+.tabSpacer {
+  flex: 1;
+}
+
+.searchWrap {
+  width: min(520px, 100%);
+}
+
+.tab {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabActive {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-weight: 600;
+  cursor: pointer;
+  border-color: color-mix(in oklab, var(--accent) 55%, var(--border));
+  color: var(--text-primary);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 18%, transparent);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.listCard {
+  padding: 16px;
+  height: calc(100vh - 260px);
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+}
+
+.detailCard {
+  padding: 18px;
+  min-height: 520px;
+}
+
+.listHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.listTitle {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.listBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+  padding-right: 6px;
+}
+
+.listFooter {
+  margin-top: 10px;
+}
+
+.listRow {
+  text-align: left;
+  padding: 12px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--surface) 86%, transparent);
+  cursor: pointer;
+}
+
+.listRow:hover {
+  border-color: color-mix(in oklab, var(--accent) 35%, var(--border-subtle));
+}
+
+.listRowActive {
+  text-align: left;
+  padding: 12px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  background: color-mix(in oklab, var(--accent) 8%, var(--surface));
+  border: 1px solid color-mix(in oklab, var(--accent) 55%, var(--border-subtle));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 15%, transparent);
+}
+
+.rowTop {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rowTitle {
+  font-weight: 750;
+  color: var(--text-primary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowSub {
+  margin-top: 6px;
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detailHeader {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.detailTitle {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+}
+
+.detailSub {
+  margin-top: 4px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.emptyDetail {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.emptyTitle {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.pillGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.permissionGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.group {
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--surface) 86%, transparent);
+}
+
+.groupTitle {
+  font-weight: 850;
+  margin-bottom: 10px;
+}
+
+.helperText {
+  margin-top: 12px;
+  color: var(--text-tertiary);
+  font-size: var(--text-sm);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: end;
+}
+
+.sectionTitle {
+  margin-top: 18px;
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.checkboxGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.catalog {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.catalogModule {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 14px;
+}
+
+.catalogTitle {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.errorCard {
+  border: 1px solid color-mix(in oklab, var(--danger) 35%, var(--border));
+}
+
+.errorTitle {
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.errorText {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 900px) {
+  .tabs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tabSpacer {
+    display: none;
+  }
+  .searchWrap {
+    width: 100%;
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .listCard {
+    height: auto;
+    min-height: 0;
+  }
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+  .checkboxGrid {
+    grid-template-columns: 1fr;
+  }
+}
+

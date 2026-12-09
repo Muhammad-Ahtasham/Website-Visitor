@@ -1,0 +1,26 @@
+.card {
+  width: 100%;
+  max-width: 480px;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+.field:last-of-type {
+  margin-bottom: 0;
+}
+
+.label {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.value {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
