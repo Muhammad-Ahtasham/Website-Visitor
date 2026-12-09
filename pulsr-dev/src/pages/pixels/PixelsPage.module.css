@@ -1,0 +1,31 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  align-items: center;
+}
+
+.search {
+  flex: 1;
+  min-width: min(100%, 200px);
+  max-width: 300px;
+}
+
+@media (max-width: 480px) {
+  .search {
+    max-width: none;
+    flex-basis: 100%;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-4);
+}
+
+.deleteConfirmBody {
+  display: grid;
+  gap: var(--space-2);
+}
