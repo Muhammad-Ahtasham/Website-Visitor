@@ -1,0 +1,185 @@
+generator client {
+  provider             = "prisma-client-py"
+  interface            = "asyncio"
+  recursive_type_depth = 5
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ─── Enums ───────────────────────────────────────────────────────────────────
+
+enum PixelStatus {
+  active
+  inactive
+}
+
+// ─── Auth / RBAC ──────────────────────────────────────────────────────────────
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  roles        String[] @default([])
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Role {
+  name        String   @id
+  permissions String[] @default([])
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("roles")
+}
+
+// ─── Clients ─────────────────────────────────────────────────────────────────
+
+model Client {
+  id         String   @id @default(cuid())
+  name       String
+  websiteUrl String   @map("website_url")
+  industry   String?
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  pixels Pixel[]
+
+  @@map("clients")
+}
+
+// ─── Pixels ──────────────────────────────────────────────────────────────────
+// Denormalized hit counters are updated atomically on each ingest event.
+// Client stats (totalVisitors, matchRate) are computed via SUM over this table
+// — never by scanning the raw pixel_hits log.
+
+model Pixel {
+  id        String      @id @default(cuid())
+  clientId  String      @map("client_id")
+  name      String
+  targetUrl String      @map("target_url")
+  status    PixelStatus @default(inactive)
+  createdAt DateTime    @default(now()) @map("created_at")
+  updatedAt DateTime    @updatedAt @map("updated_at")
+
+  // Zapier / CRM sync (optional)
+  webhookUrl          String?   @map("webhook_url")
+  webhookIntegrations String[]  @default([]) @map("webhook_integrations")
+  webhookLastSyncedAt DateTime? @map("webhook_last_synced_at")
+  webhookLastAttemptAt DateTime? @map("webhook_last_attempt_at")
+  webhookLastError    String?   @map("webhook_last_error")
+
+  // Denormalized counters — updated atomically on each pixel hit ingest
+  lastHitAt      DateTime? @map("last_hit_at")
+  totalHits      Int       @default(0) @map("total_hits")
+  identifiedHits Int       @default(0) @map("identified_hits")
+
+  client Client     @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  hits   PixelHit[]
+
+  @@index([clientId])
+  @@map("pixels")
+}
+
+// ─── Pixel Hits ──────────────────────────────────────────────────────────────
+// Raw event log. One row per pixel request.
+// Layer 0 (raw request) and Layer 0.5 (fingerprint) are written synchronously.
+// Enrichment result columns will be added when the worker layer is built.
+
+model PixelHit {
+  id        String   @id @default(cuid())
+  pixelId   String   @map("pixel_id")
+
+  ipAddress String?  @map("ip_address")
+
+  enrichmentId String?
+  enrichedData EnrichmentResults? @relation(fields: [enrichmentId], references: [id])
+
+  userAgent String?  @map("user_agent")
+  referrer  String?
+  pageUrl   String   @map("page_url")
+
+  fpHash    String?  @map("fp_hash")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  pixel Pixel @relation(fields: [pixelId], references: [id], onDelete: Cascade)
+
+  @@index([pixelId])
+  @@index([fpHash])
+  @@index([ipAddress])
+  @@map("pixel_hits")
+}
+
+model EnrichmentResults {
+  id        String @id @default(cuid())
+
+  ipAddress String @unique @map("ip_address")
+
+  ipCountry         String?   @map("ip_country")
+  ipRegion          String?   @map("ip_region")
+  ipLocality        String?   @map("ip_locality")
+  ipPostalCode      String?   @map("ip_postalcode")
+
+  firstName         String?   @map("first_name")
+  middleName        String?   @map("middle_name")
+  lastName          String?   @map("last_name")
+  gender            String?   @map("gender")
+  birthDate         String?   @map("birth_date")
+  linkedinUrl       String?   @map("linkedin_url")
+  personalEmail     String?   @map("personal_email")
+  workEmail         String?   @map("work_email")
+  jobTitle          String?   @map("job_title")
+  companyName       String?   @map("company_name")
+  companyWebsite    String?   @map("company_website")
+  companyIndustry   String?   @map("company_industry")
+  country           String?   @map("country")
+  region            String?   @map("region")
+  locality          String?   @map("locality")  
+  postalCode        String?   @map("postal_code")
+
+  isPersonEnriched  Boolean @default(false)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  pixelHits PixelHit[]
+  @@map("enrichment_results")
+}
+
+// ─── Export history ──────────────────────────────────────────────────────────
+// Log each CSV export for agency UI history. Files are downloaded immediately
+// from the API; this row stores metadata only (no object storage required).
+
+model ExportHistory {
+  id         String   @id @default(cuid())
+  agencyId   String   @map("agency_id")
+  exportType String   @map("export_type")
+  filters    Json?
+  filename   String
+  rowCount   Int      @map("row_count")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([agencyId])
+  @@map("export_history")
+}
+
+model PrivacyDeleteRequest {
+  id          String   @id @default(cuid())
+  email       String?  @map("email")
+  ipAddress   String?  @map("ip_address")
+  status      String   @default("pending")
+  acceptedAt  DateTime? @map("accepted_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([status, createdAt])
+  @@index([email])
+  @@index([ipAddress])
+  @@map("privacy_delete_requests")
+}
