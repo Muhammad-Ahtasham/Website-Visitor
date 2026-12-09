@@ -1,0 +1,29 @@
+services:
+
+  # ── FastAPI server ─────────────────────────────────────────────────────────
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+
+  # ── Redis ─────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # ── ARQ worker ───────────────────
+  worker:
+    build: .
+    command: arq app.worker.worker.WorkerSettings
+    env_file: .env
+    depends_on:
+      redis:
+        condition: service_healthy
