@@ -1,0 +1,195 @@
+/* ─── Google Fonts: Rubik + Libre Baskerville (index.html) ─── */
+
+/* ─── CSS Custom Properties (light theme) ─── */
+:root {
+  /* Core palette: #F2F2F2 #D9D9D9 #888C8C #40403F #0D0D0D */
+
+  /* Typography — Rubik (UI), Libre Baskerville (display), system mono (code) */
+  --font-sans:    'Rubik', system-ui, sans-serif;
+  --font-display: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+  --font-mono:    ui-monospace, 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
+
+  /* Background layers */
+  --bg-base:       #F2F2F2;
+  --bg-surface:    #D9D9D9;
+  --bg-elevated:   #F2F2F2;
+  --bg-subtle:     #D9D9D9;
+
+  /* Accent — derived from primary dark (interactive emphasis) */
+  --accent-primary:   #0D0D0D;
+  --accent-secondary: #40403F;
+  --accent-muted:     #0D0D0D14;
+  --accent-glow:      #0D0D0D1F;
+
+  /* Text */
+  --text-primary:   #0D0D0D;
+  --text-secondary: #40403F;
+  --text-tertiary:  #888C8C;
+  --text-inverse:   #F2F2F2;
+
+  /* Status */
+  --status-success:       #2A7D4A;
+  --status-success-muted: #2A7D4A26;
+  --status-warning:       #B8860B;
+  --status-warning-muted: #B8860B26;
+  --status-danger:        #C53030;
+  --status-danger-muted:  #C5303026;
+  --status-info:          #2C5282;
+  --status-info-muted:    #2C528226;
+
+  /* Borders */
+  --border-subtle:  #D9D9D9;
+  --border-default: #888C8C;
+  --border-strong:  #40403F;
+
+  /* Charts (SVG / Recharts — same palette) */
+  --chart-grid:           #D9D9D9;
+  --chart-axis:           #888C8C;
+  --chart-series-muted:   #888C8C;
+  --chart-series-primary: #0D0D0D;
+  --chart-tooltip-bg:     #F2F2F2;
+  --chart-tooltip-border: #D9D9D9;
+  --chart-tooltip-text:   #0D0D0D;
+
+  /* Radius */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm:     0 1px 3px rgba(13, 13, 13, 0.08);
+  --shadow-md:     0 4px 16px rgba(13, 13, 13, 0.1);
+  --shadow-lg:     0 8px 32px rgba(13, 13, 13, 0.12);
+  --shadow-accent: 0 0 0 3px var(--accent-muted);
+
+  /* Type scale — slightly generous for clarity */
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 17px;
+  --text-lg:   20px;
+  --text-xl:   26px;
+  --text-2xl:  34px;
+  --text-3xl:  42px;
+
+  /* Spacing */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /*
+   * Responsive breakpoints — use the same px values in @media across the app:
+   * --bp-sm:  480px  (large phones)
+   * --bp-md:  768px  (tablets)
+   * --bp-nav: 1024px (sidebar drawer below this)
+   * --bp-xl:  1280px (wide layouts)
+   */
+}
+
+/* ─── Reset ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+  color-scheme: light;
+}
+
+body {
+  height: 100%;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+@media (max-width: 767px) {
+  body {
+    font-size: clamp(15px, 4.2vw, var(--text-base));
+  }
+
+  h1 {
+    font-size: clamp(1.35rem, 5vw, var(--text-3xl));
+  }
+}
+
+#root {
+  height: 100%;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+a {
+  color: var(--accent-secondary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+code, pre {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  letter-spacing: 0;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+/* ─── Focus visible ─── */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
