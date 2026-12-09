@@ -1,0 +1,14 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Archives of the original handoff
+*.zip
+
+# Dependencies / build output
+node_modules/
+dist/
+
+# OS
+.DS_Store
